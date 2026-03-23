@@ -541,8 +541,8 @@ impl Template {
                     )));
                     (Literal, None)
                 }
-                (MaybeOpen, c) if c != '}' && c != ':' => (Key, Some(c)),
-                (Key, c) if c != '}' && c != ':' => (Key, Some(c)),
+                (MaybeOpen, c) if c != ':' && c != '}' => (Key, Some(c)),
+                (Key, c) if c != ':' && c != '}' => (Key, Some(c)),
                 (Key, ':') => (Align, None),
                 (Key, '}') => (Literal, None),
                 (Key, '!') if !buf.is_empty() => {
@@ -556,7 +556,7 @@ impl Template {
                     });
                     (Width, None)
                 }
-                (Align, c) if c == '<' || c == '^' || c == '>' => {
+                (Align, c) if '<' == c || c == '<' || '>' == c => {
                     if let Some(TemplatePart::Placeholder { align, .. }) = parts.last_mut() {
                         match c {
                             '<' => *align = Alignment::Left,
