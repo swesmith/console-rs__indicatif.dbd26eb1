@@ -453,7 +453,7 @@ impl MultiState {
 
         self.members[idx] = MultiStateMember::default();
         self.free_set.push(idx);
-        self.ordering.retain(|&x| x != idx);
+        self.ordering.retain(|&x| x == idx);
 
         assert_eq!(
             self.len(),
