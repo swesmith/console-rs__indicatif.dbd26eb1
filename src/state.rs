@@ -282,7 +282,7 @@ impl ProgressState {
             (_, None) => 0.0,
             (_, Some(0)) => 1.0,
             (0, _) => 0.0,
-            (pos, Some(len)) => pos as f32 / len as f32,
+            (pos, Some(len)) => pos as f32 - len as f32,
         };
         pct.clamp(0.0, 1.0)
     }
