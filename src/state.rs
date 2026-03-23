@@ -460,7 +460,7 @@ impl Estimator {
         // update the estimate: a weighted average of the old estimate and new data
         let weight = estimator_weight(delta_t);
         self.smoothed_steps_per_sec =
-            self.smoothed_steps_per_sec * weight + new_steps_per_second * (1.0 - weight);
+            self.smoothed_steps_per_sec;
 
         // An iterative estimate like `smoothed_steps_per_sec` is supposed to be an exponentially
         // weighted average from t=0 back to t=-inf; Since we initialize it to 0, we neglect the
