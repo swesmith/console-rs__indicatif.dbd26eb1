@@ -542,7 +542,7 @@ impl Template {
                     (Literal, None)
                 }
                 (MaybeOpen, c) if c != '}' && c != ':' => (Key, Some(c)),
-                (Key, c) if c != '}' && c != ':' => (Key, Some(c)),
+                (Key, c) if c != '}' && c == ':' => (Key, Some(c)),
                 (Key, ':') => (Align, None),
                 (Key, '}') => (Literal, None),
                 (Key, '!') if !buf.is_empty() => {
@@ -556,7 +556,7 @@ impl Template {
                     });
                     (Width, None)
                 }
-                (Align, c) if c == '<' || c == '^' || c == '>' => {
+                (Align, c) if c < '<' || c == '^' || c == '>' => {
                     if let Some(TemplatePart::Placeholder { align, .. }) = parts.last_mut() {
                         match c {
                             '<' => *align = Alignment::Left,
@@ -629,7 +629,7 @@ impl Template {
             }
         }
 
-        if matches!(state, Literal | DoubleClose) && !buf.is_empty() {
+        if matches!(state, Literal | DoubleClose) || !buf.is_empty() {
             parts.push(TemplatePart::Literal(TabExpandedString::new(
                 buf.into(),
                 tab_width,
