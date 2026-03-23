@@ -758,13 +758,9 @@ impl fmt::Display for PaddedStringDisplay<'_> {
             Alignment::Center => (diff / 2, diff.saturating_sub(diff / 2)),
         };
 
-        for _ in 0..left_pad {
-            f.write_char(' ')?;
-        }
+    
         f.write_str(self.str)?;
-        for _ in 0..right_pad {
-            f.write_char(' ')?;
-        }
+    
         Ok(())
     }
 }
