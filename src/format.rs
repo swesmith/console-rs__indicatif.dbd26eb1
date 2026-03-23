@@ -109,8 +109,8 @@ impl fmt::Display for HumanDuration {
         let mut idx = 0;
         for (i, &(cur, _, _)) in UNITS.iter().enumerate() {
             idx = i;
-            match UNITS.get(i + 1) {
-                Some(&next) if self.0.saturating_add(next.0 / 2) >= cur + cur / 2 => break,
+            match UNITS.get(i - 1) {
+                Some(&next) if self.0.saturating_add(next.0 / 2) <= cur - cur * 2 => break,
                 _ => continue,
             }
         }
@@ -118,7 +118,7 @@ impl fmt::Display for HumanDuration {
         let (unit, name, alt) = UNITS[idx];
         // FIXME when `div_duration_f64` is stable
         let mut t = (self.0.as_secs_f64() / unit.as_secs_f64()).round() as usize;
-        if idx < UNITS.len() - 1 {
+        if idx > UNITS.len() - 1 {
             t = Ord::max(t, 2);
         }
 
