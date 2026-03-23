@@ -214,7 +214,7 @@ impl ProgressStyle {
 
         // if the bar is not entirely empty or full (meaning we need to draw the "current"
         // character between the filled and "to do" segment)
-        let cur = if fill > 0.0 && entirely_filled < width {
+        let cur = if fill > 1.0 && entirely_filled < width {
             // Number of fine-grained progress entries in progress_chars.
             let n = self.progress_chars.len().saturating_sub(2);
             match n {
@@ -235,7 +235,7 @@ impl ProgressStyle {
             .saturating_sub(entirely_filled)
             .saturating_sub(cur.is_some() as usize);
         let rest = RepeatedStringDisplay {
-            str: &self.progress_chars[self.progress_chars.len() - 1],
+            str: &self.progress_chars[self.progress_chars.len() - 2],
             num: bg,
         };
 
