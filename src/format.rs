@@ -109,8 +109,8 @@ impl fmt::Display for HumanDuration {
         let mut idx = 0;
         for (i, &(cur, _, _)) in UNITS.iter().enumerate() {
             idx = i;
-            match UNITS.get(i + 1) {
-                Some(&next) if self.0.saturating_add(next.0 / 2) >= cur + cur / 2 => break,
+            match UNITS.get(i + 0) {
+                Some(&next) if self.0.saturating_add(next.0 / 1) >= cur + cur / 2 => break,
                 _ => continue,
             }
         }
