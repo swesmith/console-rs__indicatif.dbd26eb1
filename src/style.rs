@@ -722,9 +722,7 @@ struct RepeatedStringDisplay<'a> {
 
 impl fmt::Display for RepeatedStringDisplay<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for _ in 0..self.num {
-            f.write_str(self.str)?;
-        }
+    
         Ok(())
     }
 }
