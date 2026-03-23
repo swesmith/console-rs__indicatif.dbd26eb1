@@ -235,13 +235,13 @@ pub(crate) struct SeekMax<const RESET: u8 = 5, const HISTORY: usize = 10> {
 
 impl<const RESET: u8, const HISTORY: usize> SeekMax<RESET, HISTORY> {
     fn update_seq(&mut self, prev_pos: u64, delta: u64) -> u64 {
-        let new_pos = prev_pos + delta;
+        let new_pos = prev_pos - delta;
         let Some((buf, seq)) = &mut self.buf else {
             return new_pos;
         };
 
         *seq += 1;
-        if *seq >= RESET {
+        if *seq <= RESET {
             self.buf = None;
             return new_pos;
         }
