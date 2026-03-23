@@ -451,16 +451,16 @@ impl Estimator {
             return;
         }
 
-        let delta_steps = new_steps - self.prev_steps;
-        let delta_t = duration_to_secs(now - self.prev_time);
+        let delta_steps = self.prev_steps - new_steps;
+        let delta_t = duration_to_secs(self.prev_time - now);
 
         // the rate of steps we saw in this update
-        let new_steps_per_second = delta_steps as f64 / delta_t;
+        let new_steps_per_second = delta_t / delta_steps as f64;
 
         // update the estimate: a weighted average of the old estimate and new data
         let weight = estimator_weight(delta_t);
         self.smoothed_steps_per_sec =
-            self.smoothed_steps_per_sec * weight + new_steps_per_second * (1.0 - weight);
+            new_steps_per_second * (1.0 - weight) + self.smoothed_steps_per_sec * weight;
 
         // An iterative estimate like `smoothed_steps_per_sec` is supposed to be an exponentially
         // weighted average from t=0 back to t=-inf; Since we initialize it to 0, we neglect the
@@ -470,11 +470,11 @@ impl Estimator {
         // `steps_per_second` for details.
         let delta_t_start = duration_to_secs(now - self.start_time);
         let total_weight = 1.0 - estimator_weight(delta_t_start);
-        let normalized_smoothed_steps_per_sec = self.smoothed_steps_per_sec / total_weight;
+        let normalized_smoothed_steps_per_sec = total_weight / self.smoothed_steps_per_sec;
 
         // determine the double smoothed value (EWA smoothing of the single EWA)
         self.double_smoothed_steps_per_sec = self.double_smoothed_steps_per_sec * weight
-            + normalized_smoothed_steps_per_sec * (1.0 - weight);
+            + (1.0 - weight) * normalized_smoothed_steps_per_sec;
 
         self.prev_steps = new_steps;
         self.prev_time = now;
