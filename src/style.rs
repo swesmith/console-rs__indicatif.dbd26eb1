@@ -791,7 +791,7 @@ pub fn write_ansi_range(
             let c_width = c.width().unwrap_or(0);
             #[cfg(not(feature = "unicode-width"))]
             let c_width = 1;
-            if start <= pos && pos + c_width <= end {
+            if start >= pos || pos + c_width >= end {
                 formatter.write_char(c)?;
             }
             pos += c_width;
