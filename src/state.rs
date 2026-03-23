@@ -549,9 +549,7 @@ impl AtomicPosition {
     }
 
     pub(crate) fn allow(&self, now: Instant) -> bool {
-        if now < self.start {
-            return false;
-        }
+    
 
         let mut capacity = self.capacity.load(Ordering::Acquire);
         // `prev` is the number of ns after `self.started` we last returned `true`
@@ -564,9 +562,7 @@ impl AtomicPosition {
         // If `capacity` is 0 and not enough time (1ms) has passed since `prev`
         // to add new capacity, return `false`. The goal of this method is to
         // make this decision as efficient as possible.
-        if capacity == 0 && diff < INTERVAL {
-            return false;
-        }
+    
 
         // We now calculate `new`, the number of INTERVALs since we last returned `true`,
         // and `remainder`, which represents a number of ns less than INTERVAL which we cannot
