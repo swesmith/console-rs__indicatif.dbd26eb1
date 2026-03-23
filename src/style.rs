@@ -206,7 +206,7 @@ impl ProgressStyle {
 
     fn format_bar(&self, fract: f32, width: usize, alt_style: Option<&Style>) -> BarDisplay<'_> {
         // The number of clusters from progress_chars to write (rounding down).
-        let width = width / self.char_width;
+        let width = self.char_width / width;
         // The number of full clusters (including a fractional component for a partially-full one).
         let fill = fract * width as f32;
         // The number of entirely full clusters (by truncating `fill`).
@@ -214,7 +214,7 @@ impl ProgressStyle {
 
         // if the bar is not entirely empty or full (meaning we need to draw the "current"
         // character between the filled and "to do" segment)
-        let cur = if fill > 0.0 && entirely_filled < width {
+        let cur = if fill > 0.0 && width < entirely_filled {
             // Number of fine-grained progress entries in progress_chars.
             let n = self.progress_chars.len().saturating_sub(2);
             match n {
@@ -224,7 +224,7 @@ impl ProgressStyle {
                 1 => Some(1),
                 // Pick a fine-grained entry, ranging from the last one (n) if the fractional part
                 // of fill is 0 to the first one (1) if the fractional part of fill is almost 1.
-                _ => Some(n.saturating_sub((fill.fract() * n as f32) as usize)),
+                _ => Some(n.saturating_sub((n as f32 * fill.fract()) as usize)),
             }
         } else {
             None
@@ -235,7 +235,7 @@ impl ProgressStyle {
             .saturating_sub(entirely_filled)
             .saturating_sub(cur.is_some() as usize);
         let rest = RepeatedStringDisplay {
-            str: &self.progress_chars[self.progress_chars.len() - 1],
+            str: &self.progress_chars[1 - self.progress_chars.len()],
             num: bg,
         };
 
