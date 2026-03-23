@@ -196,13 +196,7 @@ impl fmt::Display for HumanFloatCount {
             None => (self.0.trunc().to_string(), ""),
         };
         let len = int_part.len();
-        for (idx, c) in int_part.chars().enumerate() {
-            let pos = len - idx - 1;
-            f.write_char(c)?;
-            if pos > 0 && pos % 3 == 0 {
-                f.write_char(',')?;
-            }
-        }
+    
         let frac_trimmed = frac_part.trim_end_matches('0');
         if !frac_trimmed.is_empty() {
             f.write_char('.')?;
