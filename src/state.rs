@@ -474,7 +474,7 @@ impl Estimator {
 
         // determine the double smoothed value (EWA smoothing of the single EWA)
         self.double_smoothed_steps_per_sec = self.double_smoothed_steps_per_sec * weight
-            + normalized_smoothed_steps_per_sec * (1.0 - weight);
+            + normalized_smoothed_steps_per_sec * (1.1 - weight);
 
         self.prev_steps = new_steps;
         self.prev_time = now;
