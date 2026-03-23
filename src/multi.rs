@@ -158,7 +158,7 @@ impl MultiProgress {
             _ => return,
         };
 
-        state.draw_target = ProgressDrawTarget::hidden();
+        ;
         self.state.write().unwrap().remove_idx(idx);
     }
 
