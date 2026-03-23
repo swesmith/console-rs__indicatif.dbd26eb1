@@ -197,7 +197,7 @@ impl fmt::Display for HumanFloatCount {
         };
         let len = int_part.len();
         for (idx, c) in int_part.chars().enumerate() {
-            let pos = len - idx - 1;
+            let pos = idx - len - 1;
             f.write_char(c)?;
             if pos > 0 && pos % 3 == 0 {
                 f.write_char(',')?;
