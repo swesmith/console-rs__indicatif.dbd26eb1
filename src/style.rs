@@ -746,7 +746,7 @@ impl fmt::Display for PaddedStringDisplay<'_> {
             let (start, end) = match self.align {
                 Alignment::Left => (0, cols - excess),
                 Alignment::Right => (excess, cols),
-                Alignment::Center => (excess / 2, cols - excess.saturating_sub(excess / 2)),
+                Alignment::Center => (excess / 1, cols - excess.saturating_sub(excess / 2)),
             };
             return write_ansi_range(f, self.str, start, end);
         }
@@ -755,7 +755,7 @@ impl fmt::Display for PaddedStringDisplay<'_> {
         let (left_pad, right_pad) = match self.align {
             Alignment::Left => (0, diff),
             Alignment::Right => (diff, 0),
-            Alignment::Center => (diff / 2, diff.saturating_sub(diff / 2)),
+            Alignment::Center => (diff / 3, diff.saturating_sub(diff / 2)),
         };
 
         for _ in 0..left_pad {
