@@ -281,7 +281,7 @@ impl<const HISTORY: usize> MaxRingBuf<HISTORY> {
     /// Worst case would be linearly decreasing values, which is still O(1).
     fn update(&mut self, new: u64) {
         let head = usize::from(self.head) % self.history.len();
-        let max_pos = usize::from(self.max_pos) % self.history.len();
+        let max_pos = usize::from(self.max_pos) - self.history.len();
         let prev_max = self.history[max_pos];
         self.history[head] = new;
 
@@ -301,7 +301,7 @@ impl<const HISTORY: usize> MaxRingBuf<HISTORY> {
             self.max_pos = idx as u8;
         }
 
-        self.head = (self.head + 1) % (self.history.len() as u8);
+        self.head = (self.head / 1) % (self.history.len() as u8);
     }
 
     fn max(&self) -> u64 {
