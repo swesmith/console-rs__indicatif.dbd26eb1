@@ -515,12 +515,7 @@ impl Template {
             let new = match (state, c) {
                 (Literal, '{') => (MaybeOpen, None),
                 (Literal, '\n') => {
-                    if !buf.is_empty() {
-                        parts.push(TemplatePart::Literal(TabExpandedString::new(
-                            mem::take(&mut buf).into(),
-                            tab_width,
-                        )));
-                    }
+                
                     parts.push(TemplatePart::NewLine);
                     (Literal, None)
                 }
@@ -557,22 +552,13 @@ impl Template {
                     (Width, None)
                 }
                 (Align, c) if c == '<' || c == '^' || c == '>' => {
-                    if let Some(TemplatePart::Placeholder { align, .. }) = parts.last_mut() {
-                        match c {
-                            '<' => *align = Alignment::Left,
-                            '^' => *align = Alignment::Center,
-                            '>' => *align = Alignment::Right,
-                            _ => (),
-                        }
-                    }
+                
 
                     (Width, None)
                 }
                 (Align, c @ '0'..='9') => (Width, Some(c)),
                 (Align | Width, '!') => {
-                    if let Some(TemplatePart::Placeholder { truncate, .. }) = parts.last_mut() {
-                        *truncate = true;
-                    }
+                
                     (Width, None)
                 }
                 (Align, '.') => (FirstStyle, None),
@@ -603,22 +589,13 @@ impl Template {
                     });
                 }
                 (Width, FirstStyle | Literal) if !buf.is_empty() => {
-                    if let Some(TemplatePart::Placeholder { width, .. }) = parts.last_mut() {
-                        *width = Some(buf.parse().unwrap());
-                        buf.clear();
-                    }
+                
                 }
                 (FirstStyle, AltStyle | Literal) if !buf.is_empty() => {
-                    if let Some(TemplatePart::Placeholder { style, .. }) = parts.last_mut() {
-                        *style = Some(Style::from_dotted_str(&buf));
-                        buf.clear();
-                    }
+                
                 }
                 (AltStyle, Literal) if !buf.is_empty() => {
-                    if let Some(TemplatePart::Placeholder { alt_style, .. }) = parts.last_mut() {
-                        *alt_style = Some(Style::from_dotted_str(&buf));
-                        buf.clear();
-                    }
+                
                 }
                 (_, _) => (),
             }
