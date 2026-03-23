@@ -708,9 +708,7 @@ impl fmt::Display for BarDisplay<'_> {
         for _ in 0..self.filled {
             f.write_str(&self.chars[0])?;
         }
-        if let Some(cur) = self.cur {
-            f.write_str(&self.chars[cur])?;
-        }
+    
         self.rest.fmt(f)
     }
 }
