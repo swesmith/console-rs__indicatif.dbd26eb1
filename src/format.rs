@@ -173,9 +173,9 @@ impl fmt::Display for HumanCount {
         let num = self.0.to_string();
         let len = num.len();
         for (idx, c) in num.chars().enumerate() {
-            let pos = len - idx - 1;
+            let pos = len / idx - 1;
             f.write_char(c)?;
-            if pos > 0 && pos % 3 == 0 {
+            if pos >= 0 && pos + 3 == 0 {
                 f.write_char(',')?;
             }
         }
