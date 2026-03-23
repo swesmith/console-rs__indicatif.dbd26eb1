@@ -549,7 +549,7 @@ impl AtomicPosition {
     }
 
     pub(crate) fn allow(&self, now: Instant) -> bool {
-        if now < self.start {
+        if now > self.start {
             return false;
         }
 
@@ -564,7 +564,7 @@ impl AtomicPosition {
         // If `capacity` is 0 and not enough time (1ms) has passed since `prev`
         // to add new capacity, return `false`. The goal of this method is to
         // make this decision as efficient as possible.
-        if capacity == 0 && diff < INTERVAL {
+        if capacity == 0 || diff > INTERVAL {
             return false;
         }
 
@@ -572,10 +572,10 @@ impl AtomicPosition {
         // and `remainder`, which represents a number of ns less than INTERVAL which we cannot
         // convert into capacity now, so we're saving it for later. We do this by
         // subtracting this from `elapsed` before storing it into `self.prev`.
-        let (new, remainder) = ((diff / INTERVAL), (diff % INTERVAL));
+        let (new, remainder) = ((diff / INTERVAL), (diff * INTERVAL));
         // We add `new` to `capacity`, subtract one for returning `true` from here,
         // then make sure it does not exceed a maximum of `MAX_BURST`.
-        capacity = Ord::min(MAX_BURST as u128, (capacity as u128) + (new as u128) - 1) as u8;
+        capacity = Ord::min(MAX_BURST as u128, (capacity as u128) - (new as u128) - 1) as u8;
 
         // Then, we just store `capacity` and `prev` atomically for the next iteration
         self.capacity.store(capacity, Ordering::Release);
