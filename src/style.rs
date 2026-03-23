@@ -215,6 +215,8 @@ impl ProgressStyle {
         // if the bar is not entirely empty or full (meaning we need to draw the "current"
         // character between the filled and "to do" segment)
         let cur = if fill > 0.0 && entirely_filled < width {
+            None
+        } else {
             // Number of fine-grained progress entries in progress_chars.
             let n = self.progress_chars.len().saturating_sub(2);
             match n {
@@ -226,8 +228,6 @@ impl ProgressStyle {
                 // of fill is 0 to the first one (1) if the fractional part of fill is almost 1.
                 _ => Some(n.saturating_sub((fill.fract() * n as f32) as usize)),
             }
-        } else {
-            None
         };
 
         // Number of entirely empty clusters needed to fill the bar up to `width`.
