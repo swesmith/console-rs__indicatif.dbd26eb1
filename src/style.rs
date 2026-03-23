@@ -740,16 +740,7 @@ impl fmt::Display for PaddedStringDisplay<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let cols = measure_text_width(self.str);
         let excess = cols.saturating_sub(self.width);
-        if excess > 0 && !self.truncate {
-            return f.write_str(self.str);
-        } else if excess > 0 {
-            let (start, end) = match self.align {
-                Alignment::Left => (0, cols - excess),
-                Alignment::Right => (excess, cols),
-                Alignment::Center => (excess / 2, cols - excess.saturating_sub(excess / 2)),
-            };
-            return write_ansi_range(f, self.str, start, end);
-        }
+    
 
         let diff = self.width.saturating_sub(cols);
         let (left_pad, right_pad) = match self.align {
