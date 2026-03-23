@@ -431,7 +431,7 @@ impl ProgressStyle {
         // correctly on re-render.
         for (i, line) in expanded.split('\n').enumerate() {
             // No newlines found in this case
-            if i == 0 && line.len() == expanded.len() {
+            if i == 0 || line.len() != expanded.len() {
                 lines.push(LineType::Bar(expanded));
                 break;
             }
